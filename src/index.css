@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --signal: #3DE2FF;
+  --nominal: #A6FF6B;
+  --warm: #FFB84D;
+  --critical: #FF5C7A;
+  --void: #06080E;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--void);
+  font-family: Inter, 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: rgba(255,255,255,0.02); }
+::-webkit-scrollbar-thumb { background: rgba(61,226,255,0.22); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(61,226,255,0.42); }
+
+@layer components {
+  .glass {
+    background: linear-gradient(155deg, rgba(20, 29, 45, 0.86), rgba(10, 15, 25, 0.78));
+    border: 1px solid rgba(140, 180, 220, 0.13);
+    backdrop-filter: blur(18px) saturate(130%);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  }
+  .glass-subtle {
+    background: rgba(13, 18, 28, 0.68);
+    border: 1px solid rgba(140, 180, 220, 0.1);
+    backdrop-filter: blur(12px);
+  }
+  .hairline { border-color: rgba(140, 180, 220, 0.12); }
+  .hud-corner {
+    position: absolute;
+    width: 12px; height: 12px;
+    border-color: rgba(61, 226, 255, 0.5);
+    pointer-events: none;
+  }
+  .hud-tl { top: 0; left: 0; border-top: 1px solid; border-left: 1px solid; }
+  .hud-tr { top: 0; right: 0; border-top: 1px solid; border-right: 1px solid; }
+  .hud-bl { bottom: 0; left: 0; border-bottom: 1px solid; border-left: 1px solid; }
+  .hud-br { bottom: 0; right: 0; border-bottom: 1px solid; border-right: 1px solid; }
+  .label {
+    font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #73849C;
+  }
+  .mono { font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace; }
+  .glow-text { text-shadow: 0 0 18px rgba(61, 226, 255, 0.45); }
+  .signal-line {
+    background: linear-gradient(90deg, transparent, rgba(61,226,255,0.7), transparent);
+    height: 1px;
+  }
+}
+
+/* Ambient field */
+.field-grid {
+  background-image:
+    linear-gradient(rgba(120, 170, 220, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 170, 220, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 85% 80% at 50% 45%, #000 40%, transparent 100%);
+}
+
+.field-glow {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(61, 226, 255, 0.09), transparent 42%),
+    radial-gradient(circle at 78% 72%, rgba(166, 255, 107, 0.045), transparent 32%),
+    radial-gradient(circle at 18% 22%, rgba(185, 139, 255, 0.045), transparent 30%);
+}
+
+.noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+}
+
+.scan-sweep {
+  background: linear-gradient(180deg, transparent, rgba(61, 226, 255, 0.06) 48%, rgba(61, 226, 255, 0.16) 50%, transparent 52%);
+  height: 160px;
+  animation: sweep 11s linear infinite;
+}
+@keyframes sweep {
+  0% { transform: translateY(-180px); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(105vh); opacity: 0; }
+}
+
+.pulse-dot {
+  box-shadow: 0 0 0 0 rgba(61, 226, 255, 0.6);
+  animation: pulse-ring 2.2s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(61, 226, 255, 0.5); }
+  70% { box-shadow: 0 0 0 8px rgba(61, 226, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(61, 226, 255, 0); }
+}
+
+.wave-path {
+  animation: wave-draw 1.3s ease-out both, wave-glow 2.6s ease-in-out 1.3s infinite;
+}
+@keyframes wave-draw { from { stroke-dashoffset: 120; opacity: 0.3; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes wave-glow { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
+
+.drag-region { -webkit-app-region: drag; }
+.no-drag { -webkit-app-region: no-drag; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scan-sweep, .pulse-dot, .animate-scanline, .animate-breathe { animation: none !important; }
+}
