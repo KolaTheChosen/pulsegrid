@@ -37,6 +37,9 @@ function createWindow() {
 
   win.once('ready-to-show', () => win?.show());
   win.on('closed', () => { win = null; });
+  win.webContents.on('console-message', (_e, level, message, line, sourceId) => {
+    if (level >= 2) console.error(`[renderer] ${message} (${sourceId}:${line})`);
+  });
 
   if (process.env.PULSEGRID_DEV === '1') {
     void win.loadURL(DEV_URL);
